@@ -3,7 +3,7 @@
 
 @font-face {
   font-family: 'Galmuri11 Bold';
-  src: url('vendor/galmuri/Galmuri11-Bold.woff2') format('woff2');
+  src: url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2') format('woff2');
   font-weight: 400 900;
   font-display: swap;
 }

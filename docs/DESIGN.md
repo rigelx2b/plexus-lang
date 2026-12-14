@@ -36,7 +36,7 @@ Plexus 프로젝트의 하위 도구지만 Plexus 모드 로더와 엮이지 않
 
 ## 화면
 
-- plexusmc.net과 같은 색(Plexus 팔레트의 void 회색, 로고의 하늘·남색·보라)과 갈무리11 Bold 픽셀 글꼴.
+- plexusmc.net과 같은 색(Plexus 팔레트의 void 회색, 로고의 하늘·남색·보라)과 갈무리11 Bold 픽셀 글꼴(jsDelivr에서 불러옴, overview.plexusmc.net과 같음).
 - 다크·라이트 모드(처음엔 시스템 설정), 한국어·영어 UI(처음엔 브라우저 언어). 둘 다 `localStorage`에 기억합니다.
 - 푸터에만 Plexus 프로젝트라고 표시합니다.
 

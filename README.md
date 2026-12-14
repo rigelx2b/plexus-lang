@@ -38,7 +38,7 @@ Packs made by the tool hold only your translations plus short hashes of the Engl
 
 ## Third-party
 
-- Galmuri11 Bold font by Lee Minseo, SIL Open Font License 1.1 (`site/vendor/galmuri/Galmuri-OFL.md`).
+- Galmuri11 Bold font by Lee Minseo (SIL Open Font License 1.1), loaded from jsDelivr (npm `galmuri@2.40.3`).
 - IBM Plex Sans KR and IBM Plex Mono are loaded from Google Fonts (SIL Open Font License 1.1).
 
 A Plexus project. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.
