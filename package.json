@@ -1,0 +1,13 @@
+{
+  "name": "plexus-lang",
+  "private": true,
+  "description": "Minecraft mod Korean translation helper (lang.plexusmc.net). Static site, runs in the browser.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory site",
+    "fixtures": "node tools/make-fixtures.mjs build/fixtures",
+    "scan": "node tools/scan-jars.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

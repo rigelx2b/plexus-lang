@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모드 한글화 도구 · Mod Korean Translator</title>
+<meta name="description" content="마인크래프트 모드에서 한국어가 빠진 줄만 골라 번역하고 리소스팩으로 받는 도구. 파일은 브라우저 안에서만 읽어요.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="preload" href="vendor/galmuri/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="js/theme-init.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="step1">모드 넣기</a>
+<header class="stage">
+  <div class="wrap bar">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path class="me" d="M1 1h14v11H6v1H5v1H4v1H3v-3H1z"/>
+        <path class="mf" d="M2 2h12v9H5v1H4v1V11H2z"/>
+        <path class="mh" d="M2 2h12v1H2z"/>
+        <path fill="#fff" d="M4 4h4v1H4zM7 5h1v4H7zM6 8h1v1H6zM10 3h1v7h-1zM11 6h2v1h-2z"/>
+      </svg>
+      <span data-i18n="title">모드 한글화 도구</span>
+    </a>
+    <div class="ctl">
+      <button type="button" class="btn ghost" id="lang-toggle" lang="en" data-i18n="langSwitch">English</button>
+      <button type="button" class="btn ghost icon" id="theme-toggle" aria-label="">
+        <svg class="i-sun" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 0h2v2H7zM7 14h2v2H7zM0 7h2v2H0zM14 7h2v2h-2zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM5 4h6v1h1v6h-1v1H5v-1H4V5h1z"/></svg>
+        <svg class="i-moon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M6 1h4v1H8v1H7v2H6v4h1v2h1v1h2v1h3v1h-1v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap hero">
+    <h1 data-i18n="title">모드 한글화 도구</h1>
+    <p class="tagline" data-i18n="tagline">모드에서 한국어가 빠진 줄만 골라 번역하고, 리소스팩 하나로 받아요.</p>
+    <p class="privacy"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 1h6v1h1v4h1v9H3V6h1V2h1zm1 2v3h4V3zM7 9h2v3H7z"/></svg><span data-i18n="privacy">파일은 이 브라우저 안에서만 읽어요. 어디에도 올리지 않아요.</span></p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="panel" id="s-add" aria-labelledby="h-add">
+    <h2 id="h-add"><span class="num">1</span><span data-i18n="step1">모드 넣기</span></h2>
+    <label class="drop" id="drop">
+      <input type="file" id="pick-files" multiple accept=".jar,.zip">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v7h2v1h-1v1H9v1H7v-1H6V9H5V8h2zM1 10h2v3h10v-3h2v5H1z"/></svg>
+      <b data-i18n="dropTitle">모드 jar 파일이나 mods 폴더를 여기로 끌어다 놓으세요</b>
+      <span data-i18n="dropHint"></span>
+    </label>
+    <div class="row">
+      <button type="button" class="btn" id="btn-files" data-i18n="pickFiles">파일 고르기</button>
+      <button type="button" class="btn" id="btn-folder" data-i18n="pickFolder">mods 폴더 고르기</button>
+      <input type="file" id="pick-folder" webkitdirectory hidden>
+      <button type="button" class="btn ghost" id="btn-clear" data-i18n="clearAll" hidden>모두 비우기</button>
+    </div>
+    <p class="note" data-i18n="folderNote"></p>
+    <div class="progress" id="read-progress" hidden><i></i><span></span></div>
+    <ul class="log" id="log" aria-live="polite"></ul>
+  </section>
+
+  <section class="panel" id="s-mods" aria-labelledby="h-mods" hidden>
+    <h2 id="h-mods"><span class="num">2</span><span data-i18n="step2">모드별 번역률</span></h2>
+    <dl class="stats" id="stats"></dl>
+    <div class="table-wrap">
+      <table class="mods">
+        <thead><tr><th data-i18n="colMod">모드</th><th class="n" data-i18n="colLines">줄</th><th data-i18n="colRate">번역률</th><th class="n" data-i18n="colLeft">남은 줄</th></tr></thead>
+        <tbody id="mod-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="s-tr" aria-labelledby="h-tr" hidden>
+    <h2 id="h-tr"><span class="num">3</span><span data-i18n="step3">번역하기</span></h2>
+
+    <div class="assist">
+      <div class="box" id="mt-box">
+        <h3 data-i18n="mtTitle">초벌 자동 번역</h3>
+        <p class="note" id="mt-status" data-i18n="mtChecking"></p>
+        <div class="row">
+          <button type="button" class="btn cta" id="mt-run" hidden></button>
+          <button type="button" class="btn ghost" id="mt-stop" data-i18n="mtStop" hidden>멈추기</button>
+        </div>
+        <div class="progress" id="mt-progress" hidden><i></i><span></span></div>
+        <p class="note" id="mt-msg" aria-live="polite"></p>
+      </div>
+      <details class="box" id="gloss-box">
+        <summary><h3 data-i18n="glossTitle">마크 공식 용어</h3><span class="pill" id="gloss-pill" hidden></span></summary>
+        <p class="note" data-i18n="glossIntro"></p>
+        <div class="gfield">
+          <b data-i18n="glossEn">1. 버전 jar (영어)</b>
+          <code data-i18n="glossEnHint"></code>
+          <label class="btn small"><input type="file" id="gloss-en" accept=".jar" hidden><span data-i18n="pickFiles">파일 고르기</span></label>
+        </div>
+        <div class="gfield">
+          <b data-i18n="glossKo">2. assets 폴더 (한국어)</b>
+          <span class="note" data-i18n="glossKoHint"></span>
+          <div class="row">
+            <label class="btn small"><input type="file" id="gloss-ko-dir" webkitdirectory hidden><span data-i18n="pickFolder">폴더 고르기</span></label>
+            <label class="btn small"><input type="file" id="gloss-ko-file" accept=".json" hidden><span data-i18n="glossKoFile">ko_kr.json 파일</span></label>
+          </div>
+        </div>
+        <p class="note" id="gloss-status" aria-live="polite"></p>
+        <p class="note" id="vanilla-msg" aria-live="polite"></p>
+        <div class="row">
+          <button type="button" class="btn small" id="vanilla-run" hidden></button>
+          <button type="button" class="btn small ghost" id="gloss-clear" data-i18n="glossClear" hidden>용어 지우기</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="filters">
+      <div class="chips" role="group" id="filters">
+        <button type="button" data-f="empty" data-i18n="filterEmpty">남은 줄</button>
+        <button type="button" data-f="todo" data-i18n="filterTodo">번역할 줄 전체</button>
+        <button type="button" data-f="check" data-i18n="filterCheck">확인 필요</button>
+        <button type="button" data-f="mt" data-i18n="filterMt">초벌</button>
+        <button type="button" data-f="all" data-i18n="filterAll">모든 줄</button>
+      </div>
+      <div class="row grow">
+        <select id="mod-select" aria-labelledby="h-mods"></select>
+        <input type="search" id="q" data-i18n-placeholder="search" data-i18n-aria="search">
+      </div>
+    </div>
+    <p class="count" id="count"></p>
+    <ol class="rows" id="rows"></ol>
+    <button type="button" class="btn more" id="more" hidden></button>
+  </section>
+
+  <section class="panel" id="s-pack" aria-labelledby="h-pack" hidden>
+    <h2 id="h-pack"><span class="num">4</span><span data-i18n="step4">리소스팩 받기</span></h2>
+    <div class="packform">
+      <label><span data-i18n="packVersion">게임 버전</span><select id="pack-version"></select></label>
+      <label><span data-i18n="packName">팩 이름</span><input type="text" id="pack-name" maxlength="60"></label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn cta" id="pack-dl" data-i18n="packDownload">리소스팩 받기 (.zip)</button>
+    </div>
+    <p class="note" id="pack-msg" aria-live="polite"></p>
+    <p class="note" data-i18n="packHint"></p>
+    <p class="note"><span data-i18n="saved"></span> <button type="button" class="linkish" id="reset-work" data-i18n="resetWork">내 번역 지우기</button></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><a href="https://plexusmc.net" data-i18n="footerProject">Plexus 프로젝트</a> · <span data-i18n="footerNote"></span></p>
+    <p class="legal" data-i18n="disclaimer"></p>
+  </div>
+</footer>
+</body>
+</html>
